@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermodynamics · Class XI Chemistry (NCERT) · ChemWithSam</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2433;--mute:#5d6676;--acc:#c2410c;--acc2:#0f766e;--line:#e5e1d8;--code:#f3efe6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171d;--card:#1c2028;--ink:#e8e6e1;--mute:#a0a7b4;--acc:#fb923c;--acc2:#2dd4bf;--line:#2c323d;--code:#242a34}}
+:root[data-theme=dark]{--bg:#14171d;--card:#1c2028;--ink:#e8e6e1;--mute:#a0a7b4;--acc:#fb923c;--acc2:#2dd4bf;--line:#2c323d;--code:#242a34}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+header{background:linear-gradient(135deg,#9a3412,#0f766e);color:#fff;padding:48px 20px 40px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(28px,5vw,44px)}header p{margin:0;opacity:.9;font-family:system-ui,sans-serif}
+nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;font:14px system-ui,sans-serif}
+nav a{white-space:nowrap;padding:6px 12px;border-radius:99px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--code)}nav button{margin-left:auto;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:20px 0}
+h2{margin:0 0 10px;color:var(--acc);font-size:24px}h3{margin:18px 0 6px;color:var(--acc2);font-size:18px}
+.eq{background:var(--code);border-left:4px solid var(--acc);padding:10px 14px;margin:10px 0;border-radius:6px;font:16px 'Cambria Math',Georgia,serif;overflow-x:auto}
+.tip{background:var(--code);border-left:4px solid var(--acc2);padding:10px 14px;border-radius:6px;font-size:15px}
+table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:var(--code)}
+label{display:block;font:14px system-ui,sans-serif;margin:8px 0 2px;color:var(--mute)}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+button.go{margin-top:12px;background:var(--acc);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:15px;cursor:pointer}
+.out{margin-top:12px;padding:12px;border-radius:8px;background:var(--code);font-family:system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.q{margin:16px 0}.q p{margin:0 0 6px;font-weight:bold}.q label{display:block;color:var(--ink);font:15px Georgia,serif;padding:4px 0}.q input{width:auto;margin-right:8px}
+.ok{color:#15803d}.bad{color:#b91c1c}footer{text-align:center;color:var(--mute);font:13px system-ui,sans-serif;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>Thermodynamics</h1><p>Class XI Chemistry · NCERT · Chapter notes, formulas, calculator &amp; practice</p></header>
+<nav>
+<a href="#terms">Basic terms</a><a href="#first">First law</a><a href="#enthalpy">Enthalpy</a><a href="#hess">Hess's law</a><a href="#second">Spontaneity</a><a href="#gibbs">Gibbs energy</a><a href="#calc">Calculator</a><a href="#quiz">Quiz</a>
+<button id="theme" aria-label="Toggle theme">◐ Theme</button>
+</nav>
+<main>
+
+<section id="terms"><h2>1 · Thermodynamic terms</h2>
+<p><b>System</b> is the part of the universe under study; everything else is the <b>surroundings</b>.</p>
+<table><tr><th>System</th><th>Matter exchange</th><th>Energy exchange</th><th>Example</th></tr>
+<tr><td>Open</td><td>Yes</td><td>Yes</td><td>Beaker of water, uncovered</td></tr>
+<tr><td>Closed</td><td>No</td><td>Yes</td><td>Sealed flask in a water bath</td></tr>
+<tr><td>Isolated</td><td>No</td><td>No</td><td>Ideal thermos flask</td></tr></table>
+<h3>State functions</h3>
+<p>Properties that depend only on the initial and final state, not on the path: <i>U, H, S, G, P, V, T</i>. <b>q and w are path functions.</b></p>
+<h3>Processes</h3>
+<p>Isothermal (ΔT = 0), adiabatic (q = 0), isochoric (ΔV = 0), isobaric (ΔP = 0), reversible (infinitesimal changes, equilibrium at every step).</p>
+<div class="tip">Extensive: depends on amount (V, U, H, S, G). Intensive: does not (T, P, density).</div></section>
+
+<section id="first"><h2>2 · First law &amp; work</h2>
+<p>Energy can neither be created nor destroyed.</p>
+<div class="eq">ΔU = q + w</div>
+<p>IUPAC sign convention: heat absorbed by the system is +q; work done <i>on</i> the system is +w.</p>
+<h3>Pressure–volume work</h3>
+<div class="eq">Irreversible (constant P<sub>ext</sub>): w = −P<sub>ext</sub>(V<sub>f</sub> − V<sub>i</sub>)</div>
+<div class="eq">Reversible isothermal (ideal gas): w = −2.303 nRT log(V<sub>f</sub>/V<sub>i</sub>)</div>
+<p>Free expansion into vacuum: w = 0. Isothermal ideal gas: ΔU = 0, so q = −w.</p>
+<div class="tip">1 L·atm = 101.3 J &nbsp;|&nbsp; R = 8.314 J K⁻¹ mol⁻¹ = 0.0821 L atm K⁻¹ mol⁻¹</div></section>
+
+<section id="enthalpy"><h2>3 · Enthalpy (H)</h2>
+<div class="eq">H = U + PV &nbsp;&nbsp;|&nbsp;&nbsp; ΔH = ΔU + Δn<sub>g</sub>RT &nbsp;&nbsp;|&nbsp;&nbsp; q<sub>p</sub> = ΔH, q<sub>V</sub> = ΔU</div>
+<p>Δn<sub>g</sub> = moles of gaseous products − moles of gaseous reactants. Exothermic: ΔH &lt; 0. Endothermic: ΔH &gt; 0.</p>
+<h3>Heat capacity &amp; calorimetry</h3>
+<div class="eq">q = m c ΔT = C ΔT &nbsp;&nbsp;|&nbsp;&nbsp; C<sub>p</sub> − C<sub>V</sub> = R</div>
+<p>A bomb calorimeter measures ΔU (constant volume); a coffee-cup calorimeter measures ΔH (constant pressure).</p>
+<h3>Types of enthalpy change</h3>
+<table><tr><th>Enthalpy of</th><th>Definition</th></tr>
+<tr><td>Formation, Δ<sub>f</sub>H°</td><td>1 mol of compound from its elements in their reference states (Δ<sub>f</sub>H° of an element = 0)</td></tr>
+<tr><td>Combustion, Δ<sub>c</sub>H°</td><td>1 mol of substance burnt completely in oxygen</td></tr>
+<tr><td>Atomisation, Δ<sub>a</sub>H°</td><td>1 mol of gaseous atoms from the substance</td></tr>
+<tr><td>Bond dissociation</td><td>Breaking 1 mol of a bond in the gas phase</td></tr>
+<tr><td>Lattice, Δ<sub>lattice</sub>H°</td><td>1 mol of ionic solid into gaseous ions</td></tr>
+<tr><td>Solution &amp; dilution</td><td>Dissolving 1 mol in a specified amount of solvent</td></tr>
+<tr><td>Fusion / vaporisation / sublimation</td><td>Phase change of 1 mol at its transition temperature</td></tr></table>
+<div class="eq">Δ<sub>r</sub>H° = Σ Δ<sub>f</sub>H°(products) − Σ Δ<sub>f</sub>H°(reactants)</div>
+<div class="eq">Δ<sub>r</sub>H° = Σ (bond enthalpies of reactants) − Σ (bond enthalpies of products)</div></section>
+
+<section id="hess"><h2>4 · Hess's law of constant heat summation</h2>
+<p>The enthalpy change of a reaction is the same whether it occurs in one step or several, because H is a state function.</p>
+<div class="eq">Δ<sub>r</sub>H = Δ<sub>r</sub>H₁ + Δ<sub>r</sub>H₂ + Δ<sub>r</sub>H₃ + …</div>
+<div class="tip"><b>Rules:</b> reverse a reaction → flip the sign of ΔH. Multiply by n → multiply ΔH by n. Add reactions → add ΔH values.</div></section>
+
+<section id="second"><h2>5 · Entropy &amp; spontaneity</h2>
+<p>Entropy (S) measures disorder. For a reversible process:</p>
+<div class="eq">ΔS = q<sub>rev</sub>/T</div>
+<p>Second law: for a spontaneous process, ΔS<sub>total</sub> = ΔS<sub>system</sub> + ΔS<sub>surr</sub> &gt; 0. Third law: the entropy of a perfect crystal is zero at 0 K.</p>
+<p>Entropy rises when: solid → liquid → gas, solute dissolves, temperature increases, moles of gas increase.</p></section>
+
+<section id="gibbs"><h2>6 · Gibbs energy</h2>
+<div class="eq">ΔG = ΔH − TΔS</div>
+<table><tr><th>ΔH</th><th>ΔS</th><th>ΔG</th><th>Spontaneous?</th></tr>
+<tr><td>−</td><td>+</td><td>always −</td><td>At all temperatures</td></tr>
+<tr><td>+</td><td>−</td><td>always +</td><td>Never</td></tr>
+<tr><td>−</td><td>−</td><td>− at low T</td><td>Low temperature only</td></tr>
+<tr><td>+</td><td>+</td><td>− at high T</td><td>High temperature only</td></tr></table>
+<h3>Link to equilibrium</h3>
+<div class="eq">ΔG° = −RT ln K = −2.303 RT log K</div>
+<p>ΔG° &lt; 0 → K &gt; 1 (products favoured); ΔG° &gt; 0 → K &lt; 1; ΔG° = 0 → K = 1. At equilibrium, ΔG = 0, so T<sub>eq</sub> = ΔH/ΔS.</p></section>
+
+<section id="calc"><h2>Gibbs energy calculator</h2>
+<div class="grid">
+<div><label for="dh">ΔH (kJ/mol)</label><input id="dh" type="number" value="-92.2" step="any"></div>
+<div><label for="ds">ΔS (J/K/mol)</label><input id="ds" type="number" value="-198.7" step="any"></div>
+<div><label for="t">T (K)</label><input id="t" type="number" value="298" step="any"></div></div>
+<button class="go" id="run">Calculate</button>
+<div class="out" id="res">Default values are for N₂ + 3H₂ → 2NH₃.</div></section>
+
+<section id="quiz"><h2>Practice quiz</h2><div id="qs"></div>
+<button class="go" id="check">Check answers</button><div class="out" id="score" hidden></div></section>
+
+</main>
+<footer>Made for Class XI students · Based on the NCERT Chemistry syllabus · Verify chapter numbering against your edition</footer>
+
+<script>
+var root=document.documentElement;
+document.getElementById('theme').onclick=function(){
+  var dark=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  root.dataset.theme=dark?'light':'dark';
+};
+document.getElementById('run').onclick=function(){
+  var h=parseFloat(dh.value),s=parseFloat(ds.value),T=parseFloat(t.value);
+  if([h,s,T].some(isNaN)){res.textContent='Please enter all three values.';return;}
+  var g=h-T*s/1000,K=Math.exp(-g*1000/(8.314*T));
+  var teq=s!==0?(h*1000/s):null,txt='<b>ΔG = '+g.toFixed(2)+' kJ/mol</b> → '+(g<0?'spontaneous':g>0?'non-spontaneous':'at equilibrium')+' at '+T+' K.<br>K = '+(isFinite(K)?K.toExponential(2):'very large')+' (from ΔG° = −RT ln K)';
+  if(teq&&teq>0)txt+='<br>Equilibrium temperature (ΔG = 0): '+teq.toFixed(0)+' K';
+  res.innerHTML=txt;
+};
+var Q=[
+["For an isolated system, which is true?",["Only energy is exchanged","Only matter is exchanged","Neither energy nor matter is exchanged","Both are exchanged"],2],
+["Which is NOT a state function?",["Enthalpy","Entropy","Work","Internal energy"],2],
+["ΔH − ΔU for N₂ + 3H₂ → 2NH₃ at temperature T equals:",["+2RT","−2RT","+4RT","0"],1],
+["For a spontaneous process, ΔS(total) is:",["Negative","Zero","Positive","Cannot say"],2],
+["A reaction with ΔH &lt; 0 and ΔS &gt; 0 is spontaneous:",["Only at low T","Only at high T","At all temperatures","At no temperature"],2],
+["If ΔG° = 0, the equilibrium constant K equals:",["0","1","10","∞"],1],
+["Standard enthalpy of formation of an element in its reference state is:",["Positive","Negative","Zero","Equal to its atomisation enthalpy"],2]
+];
+var box=document.getElementById('qs');
+Q.forEach(function(q,i){
+  var d=document.createElement('div');d.className='q';
+  d.innerHTML='<p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map(function(o,j){return '<label><input type="radio" name="q'+i+'" value="'+j+'">'+o+'</label>';}).join('')+'<div id="f'+i+'"></div>';
+  box.appendChild(d);
+});
+document.getElementById('check').onclick=function(){
+  var n=0;
+  Q.forEach(function(q,i){
+    var c=document.querySelector('input[name=q'+i+']:checked'),f=document.getElementById('f'+i);
+    if(c&&+c.value===q[2]){n++;f.innerHTML='<span class="ok">✓ Correct</span>';}
+    else f.innerHTML='<span class="bad">✗ Answer: '+q[1][q[2]]+'</span>';
+  });
+  score.hidden=false;score.textContent='Score: '+n+' / '+Q.length;
+};
+</script>
+</body>
+</html>
