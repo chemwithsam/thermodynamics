@@ -29,12 +29,17 @@ button.go{margin-top:12px;background:var(--acc);color:#fff;border:0;padding:10px
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .q{margin:16px 0}.q p{margin:0 0 6px;font-weight:bold}.q label{display:block;color:var(--ink);font:15px Georgia,serif;padding:4px 0}.q input{width:auto;margin-right:8px}
 .ok{color:#15803d}.bad{color:#b91c1c}footer{text-align:center;color:var(--mute);font:13px system-ui,sans-serif;padding:20px}
+.gm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.gm button{min-height:64px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--code);color:var(--ink);font:13px system-ui,sans-serif;cursor:pointer}
+.gm button.up{background:var(--acc2);color:#fff}.gm button.done{opacity:.35;pointer-events:none}
+.tf{font-size:18px;margin:12px 0}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row button{flex:1;min-width:110px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--code);color:var(--ink);font-size:15px;cursor:pointer}
+@media(max-width:520px){.gm{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header><h1>Thermodynamics</h1><p>Class XI Chemistry · NCERT · Chapter notes, formulas, calculator &amp; practice</p></header>
 <nav>
-<a href="#terms">Basic terms</a><a href="#first">First law</a><a href="#enthalpy">Enthalpy</a><a href="#hess">Hess's law</a><a href="#second">Spontaneity</a><a href="#gibbs">Gibbs energy</a><a href="#calc">Calculator</a><a href="#quiz">Quiz</a>
+<a href="#terms">Basic terms</a><a href="#first">First law</a><a href="#enthalpy">Enthalpy</a><a href="#hess">Hess's law</a><a href="#second">Spontaneity</a><a href="#gibbs">Gibbs energy</a><a href="#calc">Calculator</a><a href="#games">Games</a><a href="#quiz">Quiz</a>
 <button id="theme" aria-label="Toggle theme">◐ Theme</button>
 </nav>
 <main>
@@ -109,6 +114,18 @@ button.go{margin-top:12px;background:var(--acc);color:#fff;border:0;padding:10px
 <button class="go" id="run">Calculate</button>
 <div class="out" id="res">Default values are for N₂ + 3H₂ → 2NH₃.</div></section>
 
+<section id="games"><h2>Games</h2>
+<h3>🃏 Memory match</h3>
+<p>Flip two cards to match each term with its definition.</p>
+<div class="gm" id="mm"></div><div class="out" id="mmo">Moves: 0</div><button class="go" id="mmr">Restart</button>
+<h3>⚡ True or false blitz</h3>
+<div class="tf" id="tf">Press start.</div>
+<div class="row"><button id="tft">True</button><button id="tff">False</button><button id="tfs">Start</button></div><div class="out" id="tfo">Score: 0</div>
+<h3>🌡️ Spontaneity sorter</h3>
+<p id="ss" class="tf"></p>
+<div class="row"><button data-a="0">Always spontaneous</button><button data-a="1">Never spontaneous</button><button data-a="2">Only at low T</button><button data-a="3">Only at high T</button></div><div class="out" id="sso">Streak: 0</div>
+</section>
+
 <section id="quiz"><h2>Practice quiz</h2><div id="qs"></div>
 <button class="go" id="check">Check answers</button><div class="out" id="score" hidden></div></section>
 
@@ -153,6 +170,46 @@ document.getElementById('check').onclick=function(){
   });
   score.hidden=false;score.textContent='Score: '+n+' / '+Q.length;
 };
+
+function sh(a){return a.map(function(x){return[Math.random(),x];}).sort(function(a,b){return a[0]-b[0];}).map(function(x){return x[1];});}
+var P=[["Open system","Exchanges matter and energy"],["Closed system","Exchanges energy only"],["Isolated system","Exchanges neither"],["State function","Depends only on initial and final state"],["Enthalpy, H","U + PV"],["ΔH − ΔU","Δn(g)RT"],["Hess's law","ΔH same by any route"],["Entropy, S","Measure of disorder"],["Gibbs energy","ΔH − TΔS"],["ΔG° = 0","K = 1"]];
+var open=[],moves=0,lock=false;
+function mmInit(){
+  var b=document.getElementById('mm');b.innerHTML='';open=[];moves=0;lock=false;mmo.textContent='Moves: 0';
+  var pk=sh(P).slice(0,6),cards=[];
+  pk.forEach(function(p,i){cards.push([i,p[0]]);cards.push([i,p[1]]);});
+  sh(cards).forEach(function(c){
+    var e=document.createElement('button');e.textContent='?';e.dataset.id=c[0];e.dataset.t=c[1];
+    e.onclick=function(){
+      if(lock||e.classList.contains('up'))return;
+      e.classList.add('up');e.textContent=c[1];open.push(e);
+      if(open.length===2){
+        moves++;mmo.textContent='Moves: '+moves;lock=true;
+        var a=open[0],d=open[1];
+        setTimeout(function(){
+          if(a.dataset.id===d.dataset.id){a.classList.add('done');d.classList.add('done');}
+          else{[a,d].forEach(function(x){x.classList.remove('up');x.textContent='?';});}
+          open=[];lock=false;
+          if(document.querySelectorAll('#mm .done').length===12)mmo.textContent='🎉 Finished in '+moves+' moves!';
+        },800);
+      }
+    };
+    b.appendChild(e);
+  });
+}
+mmr.onclick=mmInit;mmInit();
+var T=[["Work is a state function.",0],["Enthalpy change equals heat absorbed at constant pressure.",1],["ΔU = 0 for an isothermal expansion of an ideal gas.",1],["Entropy of a perfect crystal at 0 K is zero.",1],["Free expansion of an ideal gas into vacuum does work.",0],["An exothermic reaction always has ΔG < 0.",0],["Enthalpy of formation of an element in its reference state is zero.",1],["C(p) − C(V) = R for one mole of an ideal gas.",1],["Reversing a reaction keeps the sign of ΔH unchanged.",0],["At equilibrium, ΔG = 0.",1],["Open systems exchange only energy.",0],["Heat absorbed by the system is taken as positive.",1]];
+var tq=[],ti=0,ts=0,on=false;
+function tfShow(){if(ti>=tq.length){tf.textContent='Round over!';tfo.textContent='Final score: '+ts+' / '+tq.length;on=false;return;}tf.textContent=tq[ti][0];}
+tfs.onclick=function(){tq=sh(T).slice(0,8);ti=0;ts=0;on=true;tfo.textContent='Score: 0';tfShow();};
+function tfAns(v){if(!on)return;if(tq[ti][1]===v){ts++;tfo.textContent='✓ Correct · Score: '+ts;}else tfo.textContent='✗ Wrong · Score: '+ts;ti++;setTimeout(tfShow,500);}
+tft.onclick=function(){tfAns(1);};tff.onclick=function(){tfAns(0);};
+var C=[["ΔH −, ΔS +",0],["ΔH +, ΔS −",1],["ΔH −, ΔS −",2],["ΔH +, ΔS +",3]],cur,st=0;
+function ssNext(){cur=C[Math.floor(Math.random()*4)];document.getElementById('ss').textContent=cur[0];}
+document.querySelectorAll('#games [data-a]').forEach(function(b){b.onclick=function(){
+  if(+b.dataset.a===cur[1]){st++;sso.textContent='✓ Correct! Streak: '+st;}else{st=0;sso.textContent='✗ Not quite. Check the Gibbs table above. Streak: 0';}
+  ssNext();};});
+ssNext();
 </script>
 </body>
 </html>
