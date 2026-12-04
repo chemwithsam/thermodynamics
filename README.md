@@ -1,6 +1,6 @@
 # Thermodynamics · Class XI Chemistry (NCERT)
 
-Interactive notes, formula sheet, Gibbs energy calculator and practice quiz.
+Interactive notes, formula sheet, Gibbs energy calculator, three mini-games and a practice quiz.
 
 ## Host on GitHub Pages
 1. Create a repo named `thermodynamics` under your account.
